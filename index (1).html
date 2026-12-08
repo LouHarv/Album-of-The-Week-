@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albums of the Week Studio 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#0b0b10;--panel:#15151d;--panel2:#1d1d29;--line:#2c2c3c;--muted:#a9a9c0;--ink:#f5f5f7;--yellow:#ffe14d;--gap:18px}
+html,body{margin:0;min-height:100%;background:var(--page);color:var(--ink);font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+body{background:radial-gradient(900px 520px at 8% -8%,rgba(138,31,181,.38),transparent 62%),radial-gradient(800px 480px at 105% 0%,rgba(194,24,91,.26),transparent 58%),radial-gradient(700px 420px at 50% 110%,rgba(31,86,214,.22),transparent 60%),var(--page)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app,.appbar,#screen,.card,.panel{outline:none}
+#app:focus-visible,.appbar:focus-visible,#screen:focus-visible,.panel:focus-visible,.card:focus-visible,.kpis:focus-visible,.filters:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#app{max-width:1200px;margin:0 auto;padding:10px 14px 28px;display:flex;flex-direction:column;gap:var(--gap);min-height:100vh}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- app bar ---------- */
+.appbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0 -4px;border-radius:20px;background:rgba(21,21,29,.82);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:900;color:#17120a;background:linear-gradient(145deg,#ffe14d,#ff7ac8 60%,#8a8cff);box-shadow:0 6px 20px rgba(255,122,200,.35)}
+.brand b{display:block;font-size:1rem;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#0e0e15;border:1px solid var(--line)}
+.tab{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--muted);display:flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:linear-gradient(135deg,#ffe14d,#ffb347);color:#17120a;box-shadow:0 4px 16px rgba(255,179,71,.35)}
+.tab i{font-style:normal;font-size:1.05em}
+
+/* ---------- screen ---------- */
+#screen{container-type:inline-size;display:flex;flex-direction:column;gap:var(--gap)}
+#content{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*60ms)}
+.pagehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.kicker{margin:0;text-transform:uppercase;letter-spacing:.16em;font-weight:800;font-size:.74rem;color:var(--muted)}
+.h1{margin:2px 0 0;font-size:clamp(2rem,7cqi,3.6rem);line-height:1;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#ffe14d,#ff7ac8 55%,#8a8cff);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.lede{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:52ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--gap)}
+.card{background:var(--bg);color:var(--ink);border-radius:24px;--track:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;overflow:hidden}
+.kpi{padding:16px 18px}
+.kpi,.tile{border:1px solid var(--line)}
+.kpi:before,.tile:before{content:"";position:absolute;left:18px;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#ffe14d,#ff7ac8)}
+.kpi span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.kpi b{display:block;font-size:clamp(1.5rem,4.4cqi,2.4rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px;overflow-wrap:anywhere}
+.kpi em{display:block;font-style:normal;font-size:.8rem;font-weight:600;opacity:.85;margin-top:3px}
+.panel{background:linear-gradient(165deg,#1c1c28,#13131b);border:1px solid var(--line);border-radius:24px;padding:18px}
+.panel h2,.card h2{margin:0 0 12px;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h2{color:inherit;opacity:.85}
+
+/* ---------- controls ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;padding:14px 16px;border-radius:24px;background:rgba(21,21,29,.7);border:1px solid var(--line)}
+.fg{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fg>span,.fg>label{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.btn,select{background:#1d1d29;color:var(--ink);border:1.5px solid #5a5a72;border-radius:999px;padding:8px 15px;font-size:.9rem;font-weight:600}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,#ffe14d,#ffb347);color:#17120a;border-color:#ffe14d;font-weight:800}
+.btn{font-weight:700}
+.btn:hover,.chip:hover{border-color:#fff}
+select{max-width:260px;appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#ffe14d 50%),linear-gradient(135deg,#ffe14d 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select option{background:#1d1d29;color:#fff}
+.who{display:inline-flex;align-items:center;gap:8px}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-weight:900;font-size:.82rem;color:#17120a;background:linear-gradient(145deg,var(--c1),var(--c2));flex:none}
+.av.lg{width:64px;height:64px;font-size:1.7rem}
+.pchip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px}
+.pchip[aria-pressed="true"]{background:linear-gradient(135deg,#ffe14d,#ffb347);color:#17120a;border-color:#ffe14d}
+
+/* ---------- top albums ---------- */
+.topgrid{display:grid;grid-template-columns:1fr;gap:var(--gap);align-items:start}
+@container (min-width:900px){.topgrid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}}
+.mainCol{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.side{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@container (min-width:640px){.podium{grid-template-columns:1fr 1.12fr 1fr;grid-template-areas:"p2 p1 p3";align-items:end}.podium .p1{grid-area:p1;padding-top:44px;padding-bottom:26px}.podium .p2{grid-area:p2}.podium .p3{grid-area:p3}}
+.pod{padding:20px 18px 18px;display:flex;flex-direction:column;gap:6px;min-height:210px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pod .num{position:absolute;right:10px;top:-14px;font-size:8.5rem;font-weight:900;line-height:1;letter-spacing:-.06em;opacity:.16;pointer-events:none}
+.pod .medal{align-self:flex-start;font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--ink);color:var(--bgsolid)}
+.pod h3{margin:6px 0 0;font-size:clamp(1.15rem,3.2cqi,1.6rem);line-height:1.05;font-weight:900;letter-spacing:-.025em;overflow-wrap:anywhere;position:relative}
+.pod .by{margin:0;font-weight:600;opacity:.9;position:relative}
+.pod .big{font-size:clamp(2.6rem,7cqi,3.8rem);font-weight:900;letter-spacing:-.05em;line-height:.95;margin-top:auto;position:relative}
+.pod .meta{font-size:.8rem;font-weight:700;opacity:.9;position:relative}
+.rows{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:2px}
+.row{display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(70px,.7fr) minmax(90px,1fr) 56px;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;transition:background .15s}
+.row:hover{background:rgba(255,255,255,.05)}
+.row .rk{font-weight:900;font-size:1.15rem;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.row .rt{min-width:0}
+.row .rt b{display:block;font-size:.98rem;overflow-wrap:anywhere;line-height:1.15}
+.row .rt em{display:block;font-style:normal;color:var(--muted);font-size:.78rem;margin-top:2px;overflow-wrap:anywhere}
+.row .pk{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:#e8e8f5;min-width:0}
+.track{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#8a1fb5,#ff6fb5 60%,#ffe14d);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*50ms + 200ms)}
+.row .sc{font-weight:900;font-size:1.05rem;text-align:right;font-variant-numeric:tabular-nums}
+@container (max-width:620px){.row{grid-template-columns:30px minmax(0,1fr) 52px}.row .pk{display:none}.row .track{grid-column:2/4}}
+.donutwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;flex:none}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.86rem;font-weight:600;min-width:0;flex:1}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:8px;height:170px}
+.colm{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;min-width:0;font-size:.74rem;font-weight:700}
+.colm .c{width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--c1,#ffe14d),var(--c2,#ff7ac8));height:var(--h);min-height:4px;transform-origin:bottom;animation:growy .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*60ms + 200ms)}
+.colm span{color:var(--muted);font-size:.7rem}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.facts li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.9rem}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts span{color:var(--muted)}
+.facts b{text-align:right;overflow-wrap:anywhere}
+
+/* ---------- explorer ---------- */
+.hero{padding:clamp(18px,4cqi,34px);display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+@container (min-width:720px){.hero{grid-template-columns:1.4fr 1fr}}
+.hero .t{margin:6px 0 4px;font-size:clamp(1.9rem,7cqi,3.6rem);line-height:.98;font-weight:900;letter-spacing:-.04em;overflow-wrap:anywhere;text-transform:none;opacity:1;color:inherit}
+.hero .a{margin:0;font-size:clamp(1rem,2.8cqi,1.4rem);font-weight:700;opacity:.92}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.pill{display:inline-block;background:var(--ink);color:var(--bgsolid);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.8rem}
+.pill.soft{background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ring{width:min(220px,60cqi);height:auto;display:block}
+.ring .rf{stroke-dasharray:var(--c);stroke-dashoffset:var(--off);animation:ring 1.1s cubic-bezier(.2,.8,.2,1) both}
+.ring text{fill:var(--ink)}
+.ringtxt{font-size:34px;font-weight:900;letter-spacing:-.04em}
+.gauge small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--gap)}
+.tile{position:relative;overflow:hidden;padding:16px 18px;border-radius:24px;background:var(--bg);color:var(--ink);--track:color-mix(in srgb,var(--ink) 22%,transparent)}
+.tile span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.85}
+.tile b{display:block;font-size:clamp(1.25rem,3.6cqi,1.9rem);font-weight:900;letter-spacing:-.03em;margin-top:5px;line-height:1.05;overflow-wrap:anywhere}
+.tile em{display:block;font-style:normal;font-size:.78rem;font-weight:600;opacity:.9;margin-top:3px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr;gap:var(--gap);align-items:start}
+@container (min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.prow{display:grid;grid-template-columns:minmax(80px,.9fr) 3fr 46px;gap:10px;align-items:center;padding:6px 0;font-weight:700;font-size:.92rem}
+.prow .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.prow .nm span{overflow-wrap:anywhere;line-height:1.1}
+.prow .v{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.prow.dim{opacity:.5}
+.rv{display:flex;flex-direction:column;gap:var(--gap)}
+.quote{position:relative;padding:20px 22px 18px 26px;border-radius:22px;background:linear-gradient(150deg,#262636,#181822);border:1px solid var(--line)}
+.quote:before{content:"\201C";position:absolute;left:10px;top:-8px;font-size:5rem;font-weight:900;line-height:1;color:#ff7ac8;opacity:.9}
+.quote p{margin:6px 0 14px;font-size:1.02rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.quote .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:.85rem}
+.quote .foot .pill{background:linear-gradient(135deg,#ffe14d,#ffb347);color:#17120a}
+.quote .foot .pill.soft{background:#2c2c3e;color:#fff}
+
+/* ---------- spotlight ---------- */
+.heroP{padding:clamp(18px,4cqi,32px);display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+@container (min-width:760px){.heroP{grid-template-columns:auto 1.3fr 1fr}}
+.heroP .t{margin:4px 0;font-size:clamp(2.2rem,9cqi,4.6rem);line-height:.92;font-weight:900;letter-spacing:-.045em;text-transform:none;opacity:1;color:inherit}
+.heroP .a{margin:0;font-size:clamp(1rem,2.8cqi,1.35rem);font-weight:700}
+.range{position:relative;height:56px;margin:8px 0 0}
+.range .line{position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;background:var(--track);border-radius:9px}
+.range .dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:4px solid var(--ink);background:var(--bgsolid)}
+.range .dot.me{background:var(--ink)}
+.range .tag{position:absolute;top:calc(50% + 18px);transform:translateX(-50%);font-size:.7rem;font-weight:800;white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:.74rem;font-weight:700;opacity:.85;margin-top:2px}
+.takes{display:flex;flex-direction:column;gap:2px}
+.take{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(70px,1fr) 54px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.take:last-child{border-bottom:0}
+.take b{display:block;font-size:.92rem;overflow-wrap:anywhere;line-height:1.15}
+.take em{display:block;font-style:normal;color:var(--muted);font-size:.74rem;margin-top:2px}
+.take .dv{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.take .tr{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.take .tr i{display:block;height:100%;width:var(--w);border-radius:99px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.hot .tr i{background:linear-gradient(90deg,#12d6a4,#b4f5a0)}
+.cold .tr i{background:linear-gradient(90deg,#ff5436,#ff7ac8)}
+svg.lc{width:100%;height:auto;max-height:300px;display:block}
+.lcl{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;font-weight:700;color:var(--muted);margin-top:6px}
+.lcl i{display:inline-block;width:18px;height:4px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:34px;text-align:center;color:var(--muted);font-weight:600}
+.note{color:var(--muted);font-size:.78rem;margin:8px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ring{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--off)}}
+@media (prefers-reduced-motion:reduce){.rise,.fill,.colm .c,.take .tr i,.ring .rf{animation:none!important}}
+@media (forced-colors:active){.h1{background:none;color:CanvasText}.card,.panel,.tile,.quote,.appbar{border:2px solid CanvasText}.fill,.colm .c,.take .tr i{background:CanvasText}.tab[aria-current="page"],.chip[aria-pressed="true"],.pchip[aria-pressed="true"]{border:3px solid Highlight}}
+</style>
+</head>
+<body>
+<div id="app" data-artifact-component="album-studio" role="region" aria-label="Albums of the Week Studio: an app for exploring the top albums, any single album, and each listener's scoring style" tabindex="0">
+  <header class="appbar" data-artifact-component="app-header" role="group" aria-label="Studio navigation" tabindex="0">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9834;</span>
+      <div><b>Albums of the Week</b><small>Studio &middot; <span id="stamp">loading</span></small></div>
+    </div>
+    <nav class="tabs" aria-label="Studio sections">
+      <button type="button" class="tab" data-tab="top" aria-current="page"><i aria-hidden="true">&#9819;</i>Top Albums</button>
+      <button type="button" class="tab" data-tab="explore"><i aria-hidden="true">&#9678;</i>Album Explorer</button>
+      <button type="button" class="tab" data-tab="person"><i aria-hidden="true">&#9733;</i>Person Spotlight</button>
+    </nav>
+  </header>
+  <main id="screen" data-artifact-component="studio-screen" role="region" aria-label="Top Albums" aria-live="polite" tabindex="0">
+    <div class="panel empty">Loading the ratings&hellip;</div>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- data access ---------- */
+function excelSerialToDate(value, use1904DateSystem){
+  if ((typeof value !== 'string' && typeof value !== 'number') || String(value).trim() === '') return null;
+  const serial = Number(value);
+  const limit = use1904DateSystem ? 2957004 : 2958466;
+  if (!Number.isFinite(serial) || serial < 0 || serial >= limit) return null;
+  if (!use1904DateSystem && Math.floor(serial) === 60) return null;
+  const epoch = use1904DateSystem ? 24107 : serial < 60 ? 25568 : 25569;
+  const date = new Date(Math.round((serial - epoch) * 86400000));
+  return Number.isFinite(date.getTime()) ? date : null;
+}
+function fmtDate(serial, opts){
+  const d = excelSerialToDate(serial, false);
+  return d ? new Intl.DateTimeFormat('en-GB', Object.assign({timeZone:'UTC'}, opts || {day:'numeric',month:'short',year:'numeric'})).format(d) : '-';
+}
+/* ---------- data files (data.csv + labels.csv, sitting next to this page) ---------- */
+function parseCSV(text){
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function fromHeader(rows, mustHave){
+  const k = rows.findIndex(r => { const h = r.map(c => String(c).trim().toLowerCase()); return mustHave.every(m => h.indexOf(m) >= 0); });
+  return k < 0 ? null : rows.slice(k);
+}
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function dateToSerial(y, m, d){ return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 86400000); }
+function parseDateCell(v){
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return '';
+  if (/^\d{4,6}(\.\d+)?$/.test(t)) return t;                       // already an Excel serial
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);                   // 2026-03-15
+  if (m) return String(dateToSerial(+m[1], +m[2], +m[3]));
+  m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);         // 15/03/2026 (UK order)
+  if (m) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return String(dateToSerial(y, +m[2], +m[1])); }
+  m = t.match(/^(\d{1,2})[ \-]([A-Za-z]{3})[a-z]*[ \-,]*(\d{2,4})/); // 15 Mar 2026
+  if (m) { const mi = MONTHS.indexOf(m[2].toLowerCase()); if (mi >= 0) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return String(dateToSerial(y, mi + 1, +m[1])); } }
+  return '';
+}
+const sNum = v => (v == null || Number.isNaN(v)) ? '' : String(v);
+/* Rebuilds the album, person and taste tables that the spreadsheet calculates, straight from the raw rows. */
+function deriveTables(ratingRows, labelRows){
+  const rr = toTable(ratingRows).map(o => ({date:num(o['Date']), name:clean(o['Name']), artist:clean(o['Artist']), album:clean(o['Album']), chooser:clean(o['Chosen by']), score:num(o['Score'])}));
+  const lab = toTable(labelRows);
+  const names = lab.map(o => clean(o['Name'])).filter(Boolean);
+  const raters = names.filter(n => norm(n) !== 'random');
+  const byKey = groupBy(rr, r => norm(r.artist) + '|' + norm(r.album));
+  const alb = lab.filter(o => clean(o['Artist'])).map(o => {
+    const artist = clean(o['Artist']), album = clean(o['Album']);
+    const rows = byKey.get(norm(artist) + '|' + norm(album)) || [];
+    const chooser = rows.length ? rows[0].chooser : '';
+    const dts = rows.map(r => r.date).filter(d => d != null);
+    const per = raters.map(p => { const v = rows.filter(r => norm(r.name) === norm(p) && r.score != null).map(r => r.score); return v.length ? mean(v) : null; });
+    const have = per.map((v, i) => v == null ? null : {p:raters[i], v}).filter(Boolean);
+    const vals = have.map(h => h.v);
+    const oth = have.filter(h => norm(h.p) !== norm(chooser)).map(h => h.v);
+    const mn = vals.length ? Math.min.apply(null, vals) : null, mx = vals.length ? Math.max.apply(null, vals) : null;
+    return {artist, album, year:clean(o['Release Year']), genre:clean(o['Genre']), chooser, date:dts.length ? Math.min.apply(null, dts) : null,
+      n:vals.length, avg:vals.length ? mean(vals) : null, avgExcl:oth.length ? mean(oth) : null, min:mn, max:mx, spread:vals.length ? mx - mn : null,
+      highBy:vals.length ? have.find(h => h.v === mx).p : '', lowBy:vals.length ? have.find(h => h.v === mn).p : ''};
+  });
+  alb.forEach(a => { a.rank = a.avg == null ? null : 1 + alb.filter(b => b.avg != null && b.avg > a.avg).length; });
+  const albumsRows = [['Artist','Album','Year','Genre','Chooser','Date','Ratings','Avg','AvgExcl','Min','Max','Spread','HighBy','LowBy','Rank']].concat(alb.map(a => [a.artist, a.album, a.year, a.genre, a.chooser, sNum(a.date), String(a.n), sNum(a.avg), sNum(a.avgExcl), sNum(a.min), sNum(a.max), sNum(a.spread), a.highBy, a.lowBy, sNum(a.rank)]));
+  const peopleRows = [['Name','Average Rating Given','Chosen Albums Avg Score','Chosen Albums Avg Excl. Own']].concat(names.map(n => {
+    const g = rr.filter(r => norm(r.name) === norm(n) && r.score != null).map(r => r.score);
+    const c = rr.filter(r => norm(r.chooser) === norm(n) && r.score != null);
+    const ce = c.filter(r => norm(r.name) !== norm(n)).map(r => r.score);
+    return [n, g.length ? String(mean(g)) : '', c.length ? String(mean(c.map(r => r.score))) : '', ce.length ? String(mean(ce)) : ''];
+  }));
+  const firstScores = n => { const m = new Map(); rr.forEach(r => { if (norm(r.name) === norm(n) && r.score != null) { const k = norm(r.artist) + '|' + norm(r.album); if (!m.has(k)) m.set(k, r.score); } }); return m; };
+  const sc = new Map(names.map(n => [n, firstScores(n)]));
+  const tasteRows = [['Person 1','Person 2','Albums Compared','Avg Rating Difference','Match Score']];
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+    const A = sc.get(names[i]), B = sc.get(names[j]); const diffs = [];
+    A.forEach((v, k) => { if (B.has(k)) diffs.push(Math.abs(v - B.get(k))); });
+    tasteRows.push([names[i], names[j], String(diffs.length), diffs.length ? String(mean(diffs)) : '', diffs.length ? String(10 - mean(diffs)) : '']);
+  }
+  return {albums:albumsRows, people:peopleRows, taste:tasteRows};
+}
+async function fetchCSV(name){
+  const res = await fetch(name + '?v=' + Date.now(), {cache:'no-store'});
+  if (!res.ok) throw new Error(name + ' ' + res.status);
+  return parseCSV(await res.text());
+}
+async function loadAll(){
+  try {
+    const [rawRatings, rawLabels] = await Promise.all([fetchCSV('data.csv'), fetchCSV('labels.csv')]);
+    const ratings = fromHeader(rawRatings, ['name', 'score']);
+    const labels = fromHeader(rawLabels, ['artist', 'album']);
+    if (!ratings || !labels) return {ratings:null, albums:null, labels:null, people:null, taste:null};
+    const h = ratings[0].map(c => clean(c)); const di = h.indexOf('Date');
+    const fixed = ratings.map((r, i) => i === 0 || di < 0 ? r : r.map((c, k) => k === di ? parseDateCell(c) : c));
+    const d = deriveTables(fixed, labels);
+    return {ratings:fixed, labels, albums:d.albums, people:d.people, taste:d.taste};
+  } catch (e) { return {ratings:null, albums:null, labels:null, people:null, taste:null}; }
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { if (v === '' || v == null) return null; const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+const norm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+const clean = s => String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+const f1 = v => v == null ? '-' : v.toFixed(1);
+const f2 = v => v == null ? '-' : v.toFixed(2);
+const sgn = (v, d) => v == null ? '-' : (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(d == null ? 2 : d);
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function toTable(rows){
+  if (!rows || !rows.length) return [];
+  const h = rows[0].map(x => clean(x));
+  return rows.slice(1).filter(r => r.some(c => String(c).trim() !== '')).map(r => { const o = {}; h.forEach((k, i) => { o[k] = r[i] === undefined ? '' : String(r[i]).trim(); }); return o; });
+}
+function groupBy(arr, fn){ const m = new Map(); arr.forEach(x => { const k = fn(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return m; }
+function hash(s){ let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+
+/* ---------- palette (matches Album Wrapped) ---------- */
+const THEMES = [
+  {bg:'linear-gradient(150deg,#2a0a5e,#8a1fb5 55%,#c2185b)', solid:'#2a0a5e', ink:'#ffffff'},
+  {bg:'linear-gradient(150deg,#ffd93d,#ffb347)', solid:'#ffd93d', ink:'#17120a'},
+  {bg:'linear-gradient(150deg,#ff5436,#ff9a5a)', solid:'#ff5436', ink:'#1c0a02'},
+  {bg:'linear-gradient(150deg,#0a1f5c,#1f56d6)', solid:'#0a1f5c', ink:'#ffffff'},
+  {bg:'linear-gradient(150deg,#12d6a4,#b4f5a0)', solid:'#12d6a4', ink:'#04251c'},
+  {bg:'linear-gradient(150deg,#ff7ac8,#ffc2e6)', solid:'#ff7ac8', ink:'#2b0620'},
+  {bg:'linear-gradient(150deg,#101010,#2b2b2b)', solid:'#101010', ink:'#e8ff7a'},
+  {bg:'linear-gradient(150deg,#7a1fa2,#ff6fb5)', solid:'#7a1fa2', ink:'#ffffff'},
+  {bg:'linear-gradient(150deg,#ffb347,#ffe29a)', solid:'#ffb347', ink:'#2a1500'},
+  {bg:'linear-gradient(150deg,#0b6e4f,#2cc08a)', solid:'#0b6e4f', ink:'#f4fff8'}
+];
+const CALM = {bg:'linear-gradient(160deg,#242434,#191925)', solid:'#191925', ink:'#f5f5f7'};
+const PODIUM = [THEMES[1], CALM, CALM];
+const KPI_THEMES = [CALM, CALM, CALM, CALM];
+const PEOPLE_COL = [['#ffe14d','#ffb347'],['#ff7ac8','#c2185b'],['#12d6a4','#1f56d6'],['#e8ff7a','#12d6a4'],['#ff9a5a','#ff5436'],['#b4a0ff','#6a4cff'],['#7ad7ff','#1f56d6'],['#ffc2e6','#ff6fb5']];
+const SLICE = ['#ffe14d','#ff7ac8','#12d6a4','#ff7a45','#7a9bff','#b46bff','#e8ff7a','#ff5436'];
+const themeStyle = t => '--bg:' + t.bg + ';--ink:' + t.ink + ';--bgsolid:' + t.solid;
+
+/* ---------- model ---------- */
+let M = null, RAW = null;
+const state = {tab:'top', topN:20, rankBy:'avg', chooser:'All', decade:'All', album:null, reviewer:null, person:null};
+
+function buildModel(D){
+  const ratings = toTable(D.ratings).map(o => ({date:num(o['Date']), name:clean(o['Name']), artist:clean(o['Artist']), album:clean(o['Album']), chooser:clean(o['Chosen by']), score:num(o['Score']), song:clean(o['Favourite Song']), songNo:num(o['Song Number']), note:String(o['Notes'] || '').trim()})).filter(r => r.name && r.album);
+  const R = ratings.filter(r => r.score != null);
+  const tracks = new Map();
+  toTable(D.labels).forEach(o => { const n = num(o['Number of Songs']); if (n != null) tracks.set(norm(o['Artist']) + '|' + norm(o['Album']), n); });
+  const byAlbumRatings = groupBy(ratings, r => norm(r.artist) + '|' + norm(r.album));
+  const albums = toTable(D.albums).map(o => ({artist:clean(o['Artist']), album:clean(o['Album']), year:num(o['Year']), genre:clean(o['Genre']), chooser:clean(o['Chooser']), date:num(o['Date']), n:num(o['Ratings']) || 0, avg:num(o['Avg']), avgExcl:num(o['AvgExcl']), min:num(o['Min']), max:num(o['Max']), spread:num(o['Spread']), highBy:clean(o['HighBy']), lowBy:clean(o['LowBy']), rank:num(o['Rank'])})).filter(a => a.album).map(a => {
+    a.key = norm(a.artist) + '|' + norm(a.album);
+    a.tracks = tracks.get(a.key) == null ? null : tracks.get(a.key);
+    a.rows = byAlbumRatings.get(a.key) || [];
+    a.scores = new Map();
+    groupBy(a.rows.filter(r => r.score != null), r => r.name).forEach((rs, n) => a.scores.set(n, mean(rs.map(r => r.score))));
+    return a;
+  });
+  const people = toTable(D.people).map(o => ({name:clean(o['Name']), given:num(o['Average Rating Given']), picksAvg:num(o['Chosen Albums Avg Score']), picksExcl:num(o['Chosen Albums Avg Excl. Own'])})).filter(p => p.name);
+  const taste = toTable(D.taste).map(o => ({a:clean(o['Person 1']), b:clean(o['Person 2']), n:num(o['Albums Compared']), score:num(o['Match Score'])})).filter(t => t.score != null && (t.n || 0) >= 5);
+  const names = [];
+  people.forEach(p => { if (names.indexOf(p.name) < 0) names.push(p.name); });
+  R.forEach(r => { if (names.indexOf(r.name) < 0) names.push(r.name); });
+  const raters = names.filter(n => R.some(r => r.name === n));
+  const overall = mean(R.map(r => r.score));
+  const scored = albums.filter(a => a.avg != null);
+  const best = scored.slice().sort((a, b) => b.avg - a.avg)[0] || null;
+  const dates = albums.map(a => a.date).filter(d => d != null);
+  const choosers = Array.from(new Set(albums.map(a => a.chooser).filter(Boolean))).sort();
+  const decades = Array.from(new Set(albums.filter(a => a.year != null).map(a => Math.floor(a.year / 10) * 10))).sort().map(d => d + 's');
+  return {ratings, R, albums, scored, people, taste, raters, overall, best, dates, choosers, decades};
+}
+const colOf = n => PEOPLE_COL[Math.max(0, M.raters.indexOf(n)) % PEOPLE_COL.length];
+const avatar = (n, cls) => { const c = colOf(n); return '<span class="av ' + (cls || '') + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '" aria-hidden="true">' + esc(n.charAt(0).toUpperCase()) + '</span>'; };
+
+/* ---------- shell ---------- */
+const titles = {top:'Top Albums', explore:'Album Explorer', person:'Person Spotlight'};
+function setStamp(){ $('#stamp').textContent = M && M.dates.length ? 'latest week ' + fmtDate(Math.max.apply(null, M.dates), {day:'numeric',month:'short'}) : 'Albums of the Week'; }
+function switchTab(t){
+  state.tab = t;
+  $$('.tab').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $('#screen').setAttribute('aria-label', titles[t]);
+  renderScreen();
+}
+function renderScreen(){
+  const s = $('#screen');
+  if (!M) { s.innerHTML = '<div class="panel empty">The ratings could not be loaded. Check that data.csv and labels.csv are in the same folder as index.html, that each starts with its header row, and that you are viewing the live website rather than double-clicking the file.</div>'; return; }
+  if (!M.R.length) { s.innerHTML = '<div class="panel empty">No ratings to show yet. Add scores to data.csv and this page fills in automatically.</div>'; return; }
+  if (state.tab === 'top') renderTopShell(); else if (state.tab === 'explore') renderExploreShell(); else renderPersonShell();
+}
+function head(kicker, title, lede){
+  return '<div class="pagehead rise"><div><p class="kicker">' + esc(kicker) + '</p><h1 class="h1">' + esc(title) + '</h1><p class="lede">' + esc(lede) + '</p></div></div>';
+}
+
+/* ---------- screen 1: top albums ---------- */
+function kpis(){
+  const b = M.best;
+  const items = [
+    ['Albums reviewed', String(M.scored.length), M.dates.length ? 'since ' + fmtDate(Math.min.apply(null, M.dates), {day:'numeric',month:'short',year:'numeric'}) : ''],
+    ['Total ratings', String(M.R.length), f1(M.R.length / Math.max(1, M.scored.length)) + ' per album'],
+    ['Average score', f2(M.overall), 'median ' + f1(median(M.R.map(r => r.score)))],
+    ['Best album', b ? b.album : '-', b ? esc(b.artist) + ' \u00b7 ' + f2(b.avg) : '']
+  ];
+  return '<div class="kpis rise" data-artifact-component="kpi-tiles" role="group" aria-label="Headline numbers" tabindex="0" style="--n:1">' + items.map((k, i) => '<div class="card kpi" style="' + themeStyle(KPI_THEMES[i]) + '"><span>' + esc(k[0]) + '</span><b>' + (i === 3 ? esc(k[1]) : esc(k[1])) + '</b><em>' + (i === 3 ? k[2] : esc(k[2])) + '</em></div>').join('') + '</div>';
+}
+function renderTopShell(){
+  const chips = (attr, vals, cur, fmt) => '<div class="chips">' + vals.map(v => '<button type="button" class="chip" data-' + attr + '="' + v + '" aria-pressed="' + (String(v) === String(cur)) + '">' + esc(fmt ? fmt(v) : v) + '</button>').join('') + '</div>';
+  const opts = (list, cur) => ['All'].concat(list).map(v => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(v === 'All' ? 'Everyone / all' : v) + '</option>').join('');
+  $('#screen').innerHTML = head('Section 01', 'Top Albums', 'The albums the group scored highest. Change how many, how they are ranked, who picked them and the decade.') + kpis() +
+    '<div class="filters rise" data-artifact-component="filters" role="group" aria-label="Top albums filters" tabindex="0" style="--n:2">' +
+    '<div class="fg"><span id="lblTop">Show top</span>' + chips('topn', [5, 10, 15, 20], state.topN, v => 'Top ' + v) + '</div>' +
+    '<div class="fg"><span id="lblRank">Rank by</span>' + chips('rank', ['avg', 'excl'], state.rankBy, v => v === 'avg' ? 'Overall average' : 'Excluding picker') + '</div>' +
+    '<div class="fg"><label for="selChooser">Picked by</label><select id="selChooser">' + opts(M.choosers, state.chooser).replace('Everyone / all', 'All pickers') + '</select></div>' +
+    '<div class="fg"><label for="selDecade">Decade</label><select id="selDecade">' + opts(M.decades, state.decade).replace('Everyone / all', 'All decades') + '</select></div>' +
+    '<p class="note" id="resultNote" style="margin:0 0 0 auto;align-self:center"></p></div>' +
+    '<div id="content"></div>';
+  renderTopContent();
+}
+function topList(){
+  const key = state.rankBy === 'excl' ? 'avgExcl' : 'avg';
+  let list = M.albums.filter(a => a[key] != null);
+  if (state.chooser !== 'All') list = list.filter(a => a.chooser === state.chooser);
+  if (state.decade !== 'All') list = list.filter(a => a.year != null && (Math.floor(a.year / 10) * 10) + 's' === state.decade);
+  list.sort((a, b) => b[key] - a[key] || b.n - a.n || a.album.localeCompare(b.album));
+  return {key, all:list, top:list.slice(0, state.topN)};
+}
+function renderTopContent(){
+  const L = topList(), top = L.top, key = L.key, el = $('#content');
+  $('#resultNote').textContent = top.length ? 'Showing ' + top.length + ' of ' + L.all.length + ' matching albums' : '';
+  if (!top.length) { el.innerHTML = '<div class="panel empty">No albums match these filters. Try another picker or decade.</div>'; return; }
+  const medals = ['1st place', '2nd place', '3rd place'];
+  const pods = top.slice(0, 3).map((a, i) => {
+    const t = PODIUM[i];
+    return '<li class="card pod p' + (i + 1) + ' rise" style="' + themeStyle(t) + ';--n:' + (3 + i) + '"><span class="num" aria-hidden="true">' + (i + 1) + '</span><span class="medal">' + medals[i] + '</span><h3>' + esc(a.album) + '</h3><p class="by">' + esc(a.artist) + '</p><div class="big">' + f2(a[key]) + '</div><div class="meta">Picked by ' + esc(a.chooser || '-') + ' &middot; ' + (a.year != null ? a.year : '-') + ' &middot; ' + a.n + ' ratings</div></li>';
+  }).join('');
+  const rows = top.slice(3).map((a, i) => {
+    const rank = i + 4;
+    return '<li class="row rise" style="--n:' + (6 + i) + '"><span class="rk">' + rank + '</span><div class="rt"><b>' + esc(a.album) + '</b><em>' + esc(a.artist) + (a.year != null ? ' &middot; ' + a.year : '') + ' &middot; ' + a.n + ' ratings</em></div><span class="pk">' + (a.chooser ? avatar(a.chooser) + esc(a.chooser) : '') + '</span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + clamp(a[key] * 10, 2, 100).toFixed(1) + '%;--n:' + i + '"></div></div><b class="sc">' + f2(a[key]) + '</b></li>';
+  }).join('');
+  // who picked the list (donut)
+  const counts = Array.from(groupBy(top, a => a.chooser || 'Unknown').entries()).map(e => ({n:e[0], c:e[1].length})).sort((a, b) => b.c - a.c || a.n.localeCompare(b.n));
+  const R = 56, C = 2 * Math.PI * R; let acc = 0;
+  const segs = counts.map((s, i) => { const len = C * s.c / top.length; const out = '<circle cx="80" cy="80" r="' + R + '" fill="none" stroke="' + SLICE[i % SLICE.length] + '" stroke-width="22" stroke-dasharray="' + Math.max(0, len - 2).toFixed(2) + ' ' + (C - Math.max(0, len - 2)).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 80 80)"/>'; acc += len; return out; }).join('');
+  const donut = '<svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Share of the shown albums by who picked them: ' + esc(counts.map(s => s.n + ' ' + s.c).join(', ')) + '"><title>Albums in the list by picker</title><circle cx="80" cy="80" r="' + R + '" fill="none" stroke="#262634" stroke-width="22"/>' + segs + '<text x="80" y="82" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">' + top.length + '</text><text x="80" y="100" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="1.5" fill="#a9a9c0">ALBUMS</text></svg>';
+  const legend = '<ul class="legend">' + counts.map((s, i) => '<li style="--c:' + SLICE[i % SLICE.length] + '"><i></i>' + esc(s.n) + '<b>' + s.c + '</b></li>').join('') + '</ul>';
+  // decades
+  const dec = Array.from(groupBy(top.filter(a => a.year != null), a => Math.floor(a.year / 10) * 10).entries()).map(e => ({d:e[0], c:e[1].length, avg:mean(e[1].map(a => a[key]))})).sort((a, b) => a.d - b.d);
+  const maxc = Math.max.apply(null, dec.map(d => d.c).concat([1]));
+  const cols = dec.length ? '<div class="cols" role="img" aria-label="Albums in the list by decade: ' + esc(dec.map(d => d.d + 's ' + d.c).join(', ')) + '">' + dec.map((d, i) => '<div class="colm"><b>' + d.c + '</b><div class="c" style="--h:' + (d.c / maxc * 100).toFixed(1) + '%;--n:' + i + ';--c1:' + SLICE[(i + 1) % SLICE.length] + ';--c2:' + SLICE[(i + 2) % SLICE.length] + '"></div><span>' + d.d + 's</span></div>').join('') + '</div>' : '<p class="note">No release years available.</p>';
+  // numbers
+  const avgList = mean(top.map(a => a[key]));
+  const topPick = counts[0];
+  const bestDec = dec.slice().sort((a, b) => b.avg - a.avg)[0];
+  const mostDivisive = top.filter(a => a.spread != null && a.n >= 3).sort((a, b) => b.spread - a.spread)[0];
+  const facts = '<ul class="facts"><li><span>Average of the list</span><b>' + f2(avgList) + '</b></li><li><span>Most picks in the list</span><b>' + (topPick ? esc(topPick.n) + ' (' + topPick.c + ')' : '-') + '</b></li><li><span>Strongest decade</span><b>' + (bestDec ? bestDec.d + 's (' + f2(bestDec.avg) + ')' : '-') + '</b></li><li><span>Most divisive here</span><b>' + (mostDivisive ? esc(mostDivisive.album) + ' (' + f1(mostDivisive.spread) + ' pts)' : '-') + '</b></li></ul>';
+  el.innerHTML = '<div class="topgrid"><div class="mainCol"><ol class="podium" aria-label="Top three albums">' + pods + '</ol>' + (rows ? '<ol class="rows panel" start="4" data-artifact-component="ranked-list" role="group" aria-label="Albums ranked 4 onwards" tabindex="0" style="padding:8px">' + rows + '</ol>' : '') + '</div>' +
+    '<aside class="side" aria-label="Insights about this list"><section class="panel rise" data-artifact-component="picker-chart" aria-label="Who picked the list" tabindex="0" style="--n:4"><h2>Who picked the list</h2><div class="donutwrap">' + donut + legend + '</div></section>' +
+    '<section class="panel rise" data-artifact-component="decade-chart" aria-label="The list by decade" tabindex="0" style="--n:5"><h2>The list by decade</h2>' + cols + '</section>' +
+    '<section class="panel rise" data-artifact-component="list-facts" aria-label="The list in numbers" tabindex="0" style="--n:6"><h2>The list in numbers</h2>' + facts + '</section></aside></div>';
+}
+
+/* ---------- screen 2: album explorer ---------- */
+function sortedAlbums(){ return M.albums.slice().sort((a, b) => a.album.localeCompare(b.album)); }
+function curAlbum(){
+  const list = sortedAlbums();
+  let a = list.find(x => x.key === state.album);
+  if (!a) { a = M.best || list[0]; state.album = a ? a.key : null; }
+  return a;
+}
+function renderExploreShell(){
+  const list = sortedAlbums(); const cur = curAlbum();
+  $('#screen').innerHTML = head('Section 02', 'Album Explorer', 'Pick any album to see how the group scored it, which tracks won votes, and what everyone wrote.') +
+    '<div class="filters rise" data-artifact-component="filters" role="group" aria-label="Album picker" tabindex="0" style="--n:1"><div class="fg"><label for="selAlbum">Pick an album</label><select id="selAlbum" style="max-width:340px">' + list.map(a => '<option value="' + esc(a.key) + '"' + (cur && a.key === cur.key ? ' selected' : '') + '>' + esc(a.album + ' \u2014 ' + a.artist) + '</option>').join('') + '</select></div>' +
+    '<div class="chips"><button type="button" class="btn" data-act="prev">&larr; Previous</button><button type="button" class="btn" data-act="next">Next &rarr;</button><button type="button" class="btn" data-act="rand">Surprise me</button></div></div><div id="content"></div>';
+  renderExploreContent();
+}
+function ring(score, label){
+  const r = 52, c = 2 * Math.PI * r, len = c * clamp(score / 10, 0, 1);
+  return '<svg class="ring" viewBox="0 0 140 140" role="img" aria-label="' + esc(label) + '"><title>' + esc(label) + '</title><circle cx="70" cy="70" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="14"/><circle class="rf" cx="70" cy="70" r="' + r + '" fill="none" stroke="var(--ink)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 70 70)" style="--c:' + c.toFixed(2) + ';--off:' + (c - len).toFixed(2) + '"/><text class="ringtxt" x="70" y="80" text-anchor="middle">' + f2(score) + '</text></svg>';
+}
+function renderExploreContent(){
+  const a = curAlbum(), el = $('#content');
+  if (!a) { el.innerHTML = '<div class="panel empty">No albums found.</div>'; return; }
+  const t = THEMES[0];
+  const sc = Array.from(a.scores.entries()).map(e => ({n:e[0], s:e[1]})).sort((x, y) => y.s - x.s);
+  const missing = M.raters.filter(n => !a.scores.has(n));
+  const rankN = M.scored.length;
+  const diff = a.avg != null && M.scored.length ? a.avg - mean(M.scored.map(x => x.avg)) : null;
+  const own = a.chooser && a.scores.has(a.chooser) ? a.scores.get(a.chooser) : null;
+  const genres = a.genre ? a.genre.split('/').map(clean).filter(Boolean) : [];
+  const hero = '<section class="card hero rise" style="' + themeStyle(t) + ';--n:2" data-artifact-component="album-hero" aria-label="' + esc(a.album) + ' summary" tabindex="0"><div><p class="kicker" style="color:inherit;opacity:.85">Now exploring</p><h2 class="t">' + esc(a.album) + '</h2><p class="a">' + esc(a.artist) + '</p><div class="pills">' +
+    (a.year != null ? '<span class="pill">' + a.year + '</span>' : '') + genres.map(g => '<span class="pill soft">' + esc(g) + '</span>').join('') + (a.tracks != null ? '<span class="pill soft">' + a.tracks + ' tracks</span>' : '') + (a.chooser ? '<span class="pill soft">Picked by ' + esc(a.chooser) + '</span>' : '') + (a.date != null ? '<span class="pill soft">Week of ' + esc(fmtDate(a.date)) + '</span>' : '') +
+    '</div></div><div class="gauge">' + (a.avg != null ? ring(a.avg, 'Average score ' + f2(a.avg) + ' out of 10') : '<b>No scores</b>') + '<small>' + (a.rank != null ? 'Rank #' + a.rank + ' of ' + rankN : 'Average score') + ' &middot; ' + a.n + ' ratings</small></div></section>';
+  const tiles = [
+    ['Highest score', a.max != null ? f1(a.max) : '-', a.highBy ? 'from ' + esc(a.highBy) : '', CALM],
+    ['Lowest score', a.min != null ? f1(a.min) : '-', a.lowBy ? 'from ' + esc(a.lowBy) : '', CALM],
+    ['Spread', a.spread != null ? f1(a.spread) + ' pts' : '-', a.spread != null ? (a.spread >= 5 ? 'a divisive one' : a.spread <= 2 ? 'near-unanimous' : 'a mixed room') : '', CALM],
+    ['Versus the average', diff != null ? sgn(diff) : '-', 'all-album avg ' + f2(mean(M.scored.map(x => x.avg))), CALM],
+    ["Picker's own score", own != null ? f1(own) : 'n/a', a.avgExcl != null ? 'others gave ' + f2(a.avgExcl) : '', CALM]
+  ];
+  const tilesH = '<div class="tiles" data-artifact-component="album-tiles" role="group" aria-label="Album stats" tabindex="0">' + tiles.map((x, i) => '<div class="tile rise" style="' + themeStyle(x[3]) + ';--n:' + (3 + i) + '"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><em>' + x[2] + '</em></div>').join('') + '</div>';
+  const bars = sc.map((x, i) => '<div class="prow"><span class="nm">' + avatar(x.n) + '<span>' + esc(x.n) + '</span></span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + clamp(x.s * 10, 2, 100) + '%;--n:' + i + '"></div></div><span class="v">' + f1(x.s) + '</span></div>').join('') +
+    missing.map(n => '<div class="prow dim"><span class="nm">' + avatar(n) + '<span>' + esc(n) + '</span></span><span class="note" style="margin:0">did not rate</span><span class="v">-</span></div>').join('');
+  const songs = Array.from(groupBy(a.rows.filter(r => r.song && !/^(n\/a|0)$/i.test(r.song)), r => norm(r.song)).entries()).map(e => ({s:e[1][0].song, c:e[1].length, no:e[1][0].songNo})).sort((x, y) => y.c - x.c || x.s.localeCompare(y.s)).slice(0, 6);
+  const maxV = Math.max.apply(null, songs.map(s => s.c).concat([1]));
+  const songsH = songs.length ? songs.map((s, i) => '<div class="prow" style="grid-template-columns:minmax(100px,1.4fr) 2fr 70px"><span class="nm"><span>' + esc(s.s) + (s.no != null ? '<br><small style="color:var(--muted);font-weight:600">track ' + s.no + '</small>' : '') + '</span></span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + (s.c / maxV * 100).toFixed(1) + '%;--n:' + i + '"></div></div><span class="v">' + s.c + (s.c === 1 ? ' vote' : ' votes') + '</span></div>').join('') : '<p class="note">No favourite tracks recorded for this album.</p>';
+  const reviewers = a.rows.filter(r => r.note).map(r => r.name);
+  if (state.reviewer == null || reviewers.indexOf(state.reviewer) < 0) state.reviewer = reviewers.length ? (sc.find(x => reviewers.indexOf(x.n) >= 0) || {n:reviewers[0]}).n : null;
+  const chips = reviewers.map(n => '<button type="button" class="chip pchip" data-reviewer="' + esc(n) + '" aria-pressed="' + (n === state.reviewer) + '">' + avatar(n) + esc(n) + (a.scores.has(n) ? ' &middot; ' + f1(a.scores.get(n)) : '') + '</button>').join('');
+  el.innerHTML = hero + tilesH +
+    '<div class="two"><section class="panel rise" data-artifact-component="person-scores" aria-label="Scores by person" tabindex="0" style="--n:5"><h2>Scores by person</h2>' + bars + '</section><section class="panel rise" data-artifact-component="track-votes" aria-label="Favourite tracks" tabindex="0" style="--n:6"><h2>Favourite tracks &middot; votes from the group</h2>' + songsH + '</section></div>' +
+    '<section class="panel rise rv" data-artifact-component="reviews" aria-label="Reviews" tabindex="0" style="--n:7"><h2 style="margin:0">Read the reviews</h2>' + (reviewers.length ? '<div class="chips" role="group" aria-label="Choose a reviewer">' + chips + '</div><div id="review"></div>' : '<p class="note">Nobody wrote a review for this album.</p>') + '</section>';
+  renderReview();
+}
+function renderReview(){
+  const box = $('#review'); if (!box) return;
+  const a = curAlbum(); const r = a.rows.find(x => x.name === state.reviewer && x.note);
+  if (!r) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="quote"><p>' + esc(r.note) + '</p><div class="foot"><span class="who">' + avatar(r.name) + esc(r.name) + '</span>' + (r.score != null ? '<span class="pill">Scored ' + f1(r.score) + '</span>' : '') + (r.song && !/^(n\/a|0)$/i.test(r.song) ? '<span class="pill soft">&#9835; ' + esc(r.song) + (r.songNo != null ? ' (track ' + r.songNo + ')' : '') + '</span>' : '') + '</div></div>';
+}
+function stepAlbum(d){
+  const list = sortedAlbums(); const i = list.findIndex(a => a.key === state.album);
+  const n = d === 0 ? Math.floor(Math.random() * list.length) : (i + d + list.length) % list.length;
+  state.album = list[n].key; state.reviewer = null;
+  const s = $('#selAlbum'); if (s) s.value = state.album;
+  renderExploreContent();
+}
+
+/* ---------- screen 3: person spotlight ---------- */
+function curPerson(){ if (M.raters.indexOf(state.person) < 0) state.person = M.raters[0] || null; return state.person; }
+function renderPersonShell(){
+  const p = curPerson();
+  $('#screen').innerHTML = head('Section 03', 'Person Spotlight', 'Choose a listener to see how they score, their highs and lows, where they go against the group, and who shares their taste.') +
+    '<div class="filters rise" data-artifact-component="filters" role="group" aria-label="Choose a person" tabindex="0" style="--n:1"><div class="fg"><span>Pick a person</span><div class="chips">' + M.raters.map(n => '<button type="button" class="chip pchip" data-person="' + esc(n) + '" aria-pressed="' + (n === p) + '">' + avatar(n) + esc(n) + '</button>').join('') + '</div></div></div><div id="content"></div>';
+  renderPersonContent();
+}
+function renderPersonContent(){
+  const name = curPerson(), el = $('#content');
+  const mine = M.albums.filter(a => a.scores.has(name)).map(a => {
+    const sc = a.scores.get(name); const others = Array.from(a.scores.entries()).filter(e => e[0] !== name).map(e => e[1]);
+    return {a, sc, oth:others.length ? mean(others) : null, d:others.length ? sc - mean(others) : null};
+  });
+  if (!mine.length) { el.innerHTML = '<div class="panel empty">' + esc(name) + ' has not scored any albums yet.</div>'; return; }
+  const scores = mine.map(m => m.sc);
+  const given = mean(M.R.filter(r => r.name === name).map(r => r.score));
+  const delta = given - M.overall;
+  const verdict = delta >= 0.5 ? 'A generous marker' : delta <= -0.5 ? 'A tough critic' : 'Right on the group level';
+  const pe = M.people.find(p => p.name === name) || {};
+  const picked = M.albums.filter(a => a.chooser === name);
+  const liked = scores.filter(s => s >= 6).length;
+  const hi = mine.slice().sort((x, y) => y.sc - x.sc || (y.a.avg || 0) - (x.a.avg || 0));
+  const top5 = hi.slice(0, 5), bot5 = hi.slice(-5).reverse();
+  const col = colOf(name);
+  const theme = [THEMES[0], THEMES[3], THEMES[7], THEMES[9], THEMES[6], THEMES[2], THEMES[5]][Math.max(0, M.raters.indexOf(name)) % 7];
+  const pos = v => clamp(v * 10, 0, 100).toFixed(1) + '%';
+  const hero = '<section class="card heroP rise" style="' + themeStyle(theme) + ';--n:2" data-artifact-component="person-hero" aria-label="' + esc(name) + ' summary" tabindex="0">' + avatar(name, 'lg') + '<div><p class="kicker" style="color:inherit;opacity:.85;margin:0">In the spotlight</p><h2 class="t">' + esc(name) + '</h2><p class="a">' + verdict + ' &middot; ' + sgn(delta) + ' vs the group</p></div>' +
+    '<div><div class="range" role="img" aria-label="' + esc(name) + ' averages ' + f2(given) + ', the group averages ' + f2(M.overall) + ', on a scale of 0 to 10"><div class="line"></div><div class="dot" style="left:' + pos(M.overall) + '"></div><span class="tag" style="left:' + pos(M.overall) + '">group ' + f2(M.overall) + '</span><div class="dot me" style="left:' + pos(given) + '"></div></div><div class="scale" aria-hidden="true"><span>0</span><span>' + esc(name) + ' ' + f2(given) + '</span><span>10</span></div></div></section>';
+  const tiles = [
+    ['Ratings given', String(scores.length), 'of ' + M.scored.length + ' albums', CALM],
+    ['Average given', f2(given), sgn(delta) + ' vs group', CALM],
+    ['Albums picked', String(picked.length), 'weeks as chooser', CALM],
+    ['Picks average', pe.picksExcl != null ? f2(pe.picksExcl) : '-', 'what others gave them', CALM],
+    ['Liked it (6+)', Math.round(liked / scores.length * 100) + '%', liked + ' of ' + scores.length + ' albums', CALM],
+    ['Median score', f1(median(scores)), 'high ' + f1(Math.max.apply(null, scores)) + ' \u00b7 low ' + f1(Math.min.apply(null, scores)), CALM]
+  ];
+  const tilesH = '<div class="tiles" data-artifact-component="person-tiles" role="group" aria-label="Scoring stats for ' + esc(name) + '" tabindex="0">' + tiles.map((x, i) => '<div class="tile rise" style="' + themeStyle(x[3]) + ';--n:' + (3 + i) + '"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><em>' + esc(x[2]) + '</em></div>').join('') + '</div>';
+  // histogram
+  const bins = Array.from({length:10}, (_, i) => scores.filter(s => i === 9 ? s >= 9 : s >= i && s < i + 1).length);
+  const maxb = Math.max.apply(null, bins.concat([1]));
+  const hist = '<div class="cols" role="img" aria-label="' + esc(name) + ' scores by band, from 0 to 10: ' + esc(bins.map((b, i) => i + '-' + (i + 1) + ': ' + b).join(', ')) + '">' + bins.map((b, i) => '<div class="colm"><b>' + (b || '') + '</b><div class="c" style="--h:' + (b / maxb * 100).toFixed(1) + '%;--n:' + i + ';--c1:' + col[0] + ';--c2:' + col[1] + ';' + (b ? '' : 'opacity:.25') + '"></div><span>' + i + '</span></div>').join('') + '</div>';
+  const list = arr => arr.map((m, i) => '<div class="prow" style="grid-template-columns:24px minmax(100px,1.6fr) 1.2fr 42px"><b style="color:var(--muted)">' + (i + 1) + '</b><span class="nm"><span>' + esc(m.a.album) + '<br><small style="color:var(--muted);font-weight:600">' + esc(m.a.artist) + '</small></span></span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + clamp(m.sc * 10, 2, 100) + '%;--n:' + i + '"></div></div><span class="v">' + f1(m.sc) + '</span></div>').join('');
+  // hot / cold takes
+  const withD = mine.filter(m => m.d != null);
+  const hot = withD.filter(m => m.d > 0).sort((x, y) => y.d - x.d).slice(0, 5);
+  const cold = withD.filter(m => m.d < 0).sort((x, y) => x.d - y.d).slice(0, 5);
+  const maxD = Math.max.apply(null, hot.concat(cold).map(m => Math.abs(m.d)).concat([1]));
+  const takes = (arr, cls) => arr.length ? '<div class="takes ' + cls + '">' + arr.map((m, i) => '<div class="take"><div><b>' + esc(m.a.album) + '</b><em>' + f1(m.sc) + ' vs ' + f1(m.oth) + ' from the others</em></div><div class="tr" aria-hidden="true"><i style="--w:' + (Math.abs(m.d) / maxD * 100).toFixed(1) + '%;animation-delay:' + (200 + i * 50) + 'ms"></i></div><span class="dv">' + (m.d > 0 ? '\u25b2 ' : '\u25bc ') + Math.abs(m.d).toFixed(1) + '</span></div>').join('') + '</div>' : '<p class="note">Nothing here yet.</p>';
+  // taste matches
+  const tm = M.taste.filter(t => t.a === name || t.b === name).map(t => ({n:t.a === name ? t.b : t.a, s:t.score, c:t.n})).sort((x, y) => y.s - x.s);
+  const tmH = tm.length ? tm.map((t, i) => '<div class="prow" style="grid-template-columns:minmax(90px,1fr) 2fr 44px"><span class="nm">' + avatar(t.n) + '<span>' + esc(t.n) + '<br><small style="color:var(--muted);font-weight:600">' + t.c + ' shared albums</small></span></span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + clamp(t.s * 10, 2, 100) + '%;--n:' + i + '"></div></div><span class="v">' + f1(t.s) + '</span></div>').join('') + '<p class="note">Match score is 10 minus the average gap between two people\'s scores on the albums they both rated.</p>' : '<p class="note">Not enough shared albums to compare yet.</p>';
+  // albums this person chose and how they scored
+  const pickedRows = picked.slice().sort((x, y) => (y.avg == null) - (x.avg == null) || (y.avg || 0) - (x.avg || 0) || (x.date || 0) - (y.date || 0));
+  const pickGrid = 'grid-template-columns:24px minmax(110px,1.6fr) 1.1fr 46px 58px';
+  const pickedH = pickedRows.length
+    ? '<div class="prow" aria-hidden="true" style="' + pickGrid + ';font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)"><span></span><span>Album</span><span>Group score</span><span style="text-align:right">Avg</span><span style="text-align:right">Others</span></div>' +
+      pickedRows.map((a, i) => '<div class="prow" style="' + pickGrid + '"><b style="color:var(--muted)">' + (i + 1) + '</b><span class="nm"><span>' + esc(a.album) + '<br><small style="color:var(--muted);font-weight:600">' + esc(a.artist) + (a.date != null ? ' &middot; ' + esc(fmtDate(a.date, {day:'numeric',month:'short',year:'numeric'})) : '') + '</small></span></span><div class="track" aria-hidden="true"><div class="fill" style="--w:' + (a.avg != null ? clamp(a.avg * 10, 2, 100) : 0) + '%;--n:' + i + '"></div></div><span class="v">' + f1(a.avg) + '</span><span class="v" style="color:var(--muted)">' + f1(a.avgExcl) + '</span></div>').join('') +
+      '<p class="note">Avg is the group average for the album, including ' + esc(name) + '&rsquo;s own score. Others excludes ' + esc(name) + '&rsquo;s own score. Albums are listed best first.</p>'
+    : '<p class="note">' + esc(name) + ' has not picked any albums yet.</p>';
+  // through time
+  const tl = mine.filter(m => m.a.date != null && m.a.avg != null).sort((x, y) => x.a.date - y.a.date);
+  let line = '<p class="note">Not enough dated scores for a timeline.</p>';
+  if (tl.length >= 2) {
+    const W = 640, H = 230, pl = 30, pr = 10, pt = 12, pb = 26;
+    const X = i => pl + (W - pl - pr) * (i / (tl.length - 1)), Y = v => pt + (H - pt - pb) * (1 - v / 10);
+    let g = ''; [0, 5, 10].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#2c2c3c"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#a9a9c0">' + v + '</text>'; });
+    const pts = (fn) => tl.map((m, i) => X(i).toFixed(1) + ',' + Y(fn(m)).toFixed(1)).join(' ');
+    const dots = tl.map((m, i) => '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(m.sc).toFixed(1) + '" r="4.5" fill="' + col[0] + '"/>').join('');
+    line = '<svg class="lc" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(name) + ' scores week by week compared with the group average, from ' + esc(fmtDate(tl[0].a.date)) + ' to ' + esc(fmtDate(tl[tl.length - 1].a.date)) + '"><title>Scores through time</title>' + g + '<polyline points="' + pts(m => m.a.avg) + '" fill="none" stroke="#a9a9c0" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/><polyline points="' + pts(m => m.sc) + '" fill="none" stroke="' + col[0] + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '<text x="' + pl + '" y="' + (H - 6) + '" font-size="11" fill="#a9a9c0">' + esc(fmtDate(tl[0].a.date, {day:'numeric',month:'short'})) + '</text><text x="' + (W - pr) + '" y="' + (H - 6) + '" font-size="11" text-anchor="end" fill="#a9a9c0">' + esc(fmtDate(tl[tl.length - 1].a.date, {day:'numeric',month:'short'})) + '</text></svg><div class="lcl"><span><i style="background:' + col[0] + '"></i>' + esc(name) + '</span><span><i style="background:#a9a9c0"></i>Group average for the album</span></div>';
+  }
+  el.innerHTML = hero + tilesH +
+    '<div class="two"><section class="panel rise" data-artifact-component="score-bands" aria-label="Score bands" tabindex="0" style="--n:5"><h2>How they score &middot; albums per score band</h2>' + hist + '</section><section class="panel rise" data-artifact-component="timeline" aria-label="Scores through time" tabindex="0" style="--n:6"><h2>Scores through time</h2>' + line + '</section></div>' +
+    '<div class="two"><section class="panel rise" data-artifact-component="top-five" aria-label="Top 5 rated" tabindex="0" style="--n:7"><h2>Top 5 rated</h2>' + list(top5) + '</section><section class="panel rise" data-artifact-component="bottom-five" aria-label="Bottom 5 rated" tabindex="0" style="--n:8"><h2>Bottom 5 rated</h2>' + list(bot5) + '</section></div>' +
+    '<div class="two"><section class="panel rise" data-artifact-component="hot-takes" aria-label="Hot takes" tabindex="0" style="--n:9"><h2>Hot takes &middot; higher than the rest</h2>' + takes(hot, 'hot') + '</section><section class="panel rise" data-artifact-component="cold-takes" aria-label="Cold takes" tabindex="0" style="--n:10"><h2>Cold takes &middot; lower than the rest</h2>' + takes(cold, 'cold') + '</section></div>' +
+    '<section class="panel rise" data-artifact-component="picked-albums" aria-label="Albums chosen by ' + esc(name) + '" tabindex="0" style="--n:11"><h2>Albums ' + esc(name) + ' chose &middot; how the group scored them</h2>' + pickedH + '</section>' +
+    '<section class="panel rise" data-artifact-component="taste-matches" aria-label="Taste matches" tabindex="0" style="--n:12"><h2>Taste matches &middot; closest first</h2>' + tmH + '</section>';
+}
+
+/* ---------- events ---------- */
+function setPressed(sel, test){ $$(sel).forEach(b => b.setAttribute('aria-pressed', String(test(b)))); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab) { switchTab(b.dataset.tab); return; }
+  if (b.dataset.topn) { state.topN = Number(b.dataset.topn); setPressed('[data-topn]', x => x === b); renderTopContent(); return; }
+  if (b.dataset.rank) { state.rankBy = b.dataset.rank; setPressed('[data-rank]', x => x === b); renderTopContent(); return; }
+  if (b.dataset.person) { state.person = b.dataset.person; setPressed('[data-person]', x => x === b); renderPersonContent(); return; }
+  if (b.dataset.reviewer) { state.reviewer = b.dataset.reviewer; setPressed('[data-reviewer]', x => x === b); renderReview(); return; }
+  if (b.dataset.act === 'prev') stepAlbum(-1); else if (b.dataset.act === 'next') stepAlbum(1); else if (b.dataset.act === 'rand') stepAlbum(0);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'selChooser') { state.chooser = t.value; renderTopContent(); }
+  else if (t.id === 'selDecade') { state.decade = t.value; renderTopContent(); }
+  else if (t.id === 'selAlbum') { state.album = t.value; state.reviewer = null; renderExploreContent(); }
+});
+
+/* ---------- load / refresh ---------- */
+async function refresh(){
+  RAW = await loadAll();
+  if (RAW.ratings && RAW.albums) { try { M = buildModel(RAW); } catch (err) { M = null; } } else M = null;
+  setStamp();
+  renderScreen();
+}
+refresh();
+})();
+</script>
+</body>
+</html>
